@@ -245,8 +245,8 @@ async def main():
         sys.exit("OBS 켜져 있음 — 중단(사용 중일 수 있음)")
     HOST.prepare()
     make_photos()
-    for d in PHOTOS.glob("SF_*"):
-        shutil.rmtree(d)   # 시험이 만든 결과 폴더만(이름이 SF_ 로 시작)
+    for d in list(PHOTOS.rglob("SF_*")):   # C 는 하위 폴더 안에도 결과 폴더를 만든다
+        shutil.rmtree(d, ignore_errors=True)   # 시험이 만든 결과 폴더만(이름이 SF_ 로 시작)
     backup = USER_INI.with_name("user.ini.sf-e2e.bak")
     shutil.copy2(USER_INI, backup)
     try:

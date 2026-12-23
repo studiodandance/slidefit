@@ -106,8 +106,8 @@ def requests(prefix):
     return sum(1 for line in REQ_LOG.read_text(encoding="utf-8").splitlines() if json.loads(line)["path"].startswith(prefix))
 
 
-FEATURE_SETTINGS = {"folder_prefix": "SF_", "recursive": True, "size": "1680x1050", "mode": "crop", "format": "png",
-                    "insert": "replace"}
+FEATURE_SETTINGS = {"source": "folder", "folder_prefix": "SF_", "recursive": True, "size": "1680x1050",
+                    "mode": "crop", "format": "png", "insert": "replace"}
 
 
 def build_collection():
